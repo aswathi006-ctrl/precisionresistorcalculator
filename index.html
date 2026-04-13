@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precision Resistor Calculator | 4-Band Color Code</title>
+  <meta name="description" content="Interactive 4-band resistor color code calculator. Instantly calculate resistance values from color bands with visual feedback.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Decorative background particles -->
+    <div class="bg-particles"></div>
+
+    <!-- Header -->
+    <header class="app-header" id="app-header">
+      <div class="header-left">
+        <div class="omega-badge">Ω</div>
+      </div>
+      <div class="header-center">
+        <h1 class="app-title">PRECISION RESISTOR CALCULATOR</h1>
+        <p class="app-subtitle">4-Band System &bull; <span class="unit-label" id="unit-label">Ω / kΩ / MΩ</span></p>
+      </div>
+      <div class="header-right">
+        <div class="unit-selector" id="unit-selector">
+          <button class="unit-btn active" data-unit="auto">Ω / kΩ / MΩ</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Resistor Visualization -->
+    <section class="resistor-section" id="resistor-section">
+      <svg viewBox="0 0 800 140" class="resistor-svg" id="resistor-svg" aria-label="Resistor color band visualization">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6BA3D6"/>
+            <stop offset="20%" stop-color="#4A82B8"/>
+            <stop offset="50%" stop-color="#3A6B9E"/>
+            <stop offset="80%" stop-color="#2B5580"/>
+            <stop offset="100%" stop-color="#1E4068"/>
+          </linearGradient>
+          <linearGradient id="capGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5EC4B0"/>
+            <stop offset="50%" stop-color="#3AA08E"/>
+            <stop offset="100%" stop-color="#287A6A"/>
+          </linearGradient>
+          <linearGradient id="wireGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E0E0E0"/>
+            <stop offset="40%" stop-color="#B0B0B0"/>
+            <stop offset="100%" stop-color="#C8C8C8"/>
+          </linearGradient>
+          <linearGradient id="bandShine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+            <stop offset="50%" stop-color="rgba(255,255,255,0)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.15)"/>
+          </linearGradient>
+          <filter id="bandShadow">
+            <feDropShadow dx="1" dy="0" stdDeviation="1.5" flood-color="rgba(0,0,0,0.3)"/>
+          </filter>
+        </defs>
+
+        <!-- Left wire -->
+        <rect x="0" y="63" width="205" height="14" rx="4" fill="url(#wireGrad)"/>
+        <!-- Right wire -->
+        <rect x="595" y="63" width="205" height="14" rx="4" fill="url(#wireGrad)"/>
+
+        <!-- Resistor body shadow -->
+        <ellipse cx="400" cy="128" rx="190" ry="8" fill="rgba(0,0,0,0.25)"/>
+
+        <!-- Resistor body -->
+        <rect x="195" y="15" width="410" height="110" rx="55" fill="url(#bodyGrad)" stroke="rgba(100,170,230,0.3)" stroke-width="1.5"/>
+
+        <!-- Body texture lines -->
+        <line x1="240" y1="40" x2="560" y2="40" stroke="rgba(255,255,255,0.04)" stroke-width="0.8"/>
+        <line x1="230" y1="55" x2="570" y2="55" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+        <line x1="230" y1="85" x2="570" y2="85" stroke="rgba(0,0,0,0.05)" stroke-width="0.5"/>
+        <line x1="240" y1="100" x2="560" y2="100" stroke="rgba(0,0,0,0.08)" stroke-width="0.8"/>
+
+        <!-- Left end cap -->
+        <rect x="198" y="20" width="38" height="100" rx="14" fill="url(#capGrad)" opacity="0.85"/>
+        <rect x="198" y="20" width="38" height="50" rx="14" fill="rgba(255,255,255,0.08)"/>
+
+        <!-- Right end cap -->
+        <rect x="564" y="20" width="38" height="100" rx="14" fill="url(#capGrad)" opacity="0.85"/>
+        <rect x="564" y="20" width="38" height="50" rx="14" fill="rgba(255,255,255,0.08)"/>
+
+        <!-- Color Bands -->
+        <g filter="url(#bandShadow)">
+          <rect id="svg-band1" x="268" y="15" width="26" height="110" rx="3" fill="#FFD600"/>
+          <rect x="268" y="15" width="26" height="110" rx="3" fill="url(#bandShine)" class="band-shine"/>
+        </g>
+        <g filter="url(#bandShadow)">
+          <rect id="svg-band2" x="320" y="15" width="26" height="110" rx="3" fill="#9B30FF"/>
+          <rect x="320" y="15" width="26" height="110" rx="3" fill="url(#bandShine)" class="band-shine"/>
+        </g>
+        <g filter="url(#bandShadow)">
+          <rect id="svg-band3" x="372" y="15" width="26" height="110" rx="3" fill="#8B4513"/>
+          <rect x="372" y="15" width="26" height="110" rx="3" fill="url(#bandShine)" class="band-shine"/>
+        </g>
+        <g filter="url(#bandShadow)">
+          <rect id="svg-band4" x="468" y="15" width="26" height="110" rx="3" fill="#CFB53B"/>
+          <rect x="468" y="15" width="26" height="110" rx="3" fill="url(#bandShine)" class="band-shine"/>
+        </g>
+
+        <!-- Body highlight (3D cylinder effect) -->
+        <ellipse cx="400" cy="32" rx="175" ry="14" fill="rgba(255,255,255,0.07)"/>
+      </svg>
+
+      <!-- Band Labels -->
+      <div class="band-labels">
+        <span class="band-label" style="left: 34.5%;">Band 1</span>
+        <span class="band-label" style="left: 41.5%;">Band 2</span>
+        <span class="band-label" style="left: 48.5%;">Mult.</span>
+        <span class="band-label" style="left: 60.5%;">Tol.</span>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section" id="calculator-section">
+      <!-- Band 1 Selector -->
+      <div class="band-card" id="band1-card">
+        <h3 class="band-card-title">BAND 1</h3>
+        <div class="color-grid" id="band1-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Band 2 Selector -->
+      <div class="band-card" id="band2-card">
+        <h3 class="band-card-title">BAND 2</h3>
+        <div class="color-grid" id="band2-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Multiplier Selector -->
+      <div class="band-card" id="multiplier-card">
+        <h3 class="band-card-title">MULTIPLIER</h3>
+        <div class="color-grid" id="multiplier-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tolerance Selector -->
+      <div class="band-card" id="tolerance-card">
+        <h3 class="band-card-title">TOLERANCE</h3>
+        <div class="color-grid" id="tolerance-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="result-card" id="result-card">
+        <div class="result-omega-badge">Ω</div>
+        <div class="result-value-container">
+          <span class="result-value" id="result-value">470</span>
+          <span class="result-unit" id="result-unit">Ω</span>
+        </div>
+        <div class="result-tolerance-dots" id="result-tolerance-dots">
+          <!-- Tolerance color indicator dots -->
+        </div>
+        <div class="result-range">
+          <h4 class="range-title">Tolerance Range</h4>
+          <p class="range-value">Min: <strong id="result-min">446.5</strong> Ω</p>
+          <p class="range-value">Max: <strong id="result-max">493.5</strong> Ω</p>
+        </div>
+        <div class="result-explanation">
+          <h4 class="explanation-title">Explanation</h4>
+          <p class="explanation-formula" id="result-formula">(Digit1 × 10 + Digit2) × <strong>Multiplier</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer" id="app-footer">
+      <div class="footer-left">
+        <span class="footer-icon">ℹ</span> About &amp; Help
+      </div>
+      <div class="footer-right">
+        <span class="footer-icon">🎓</span> GROUP 4 IPR ECE GECW
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
